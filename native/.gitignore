@@ -13,5 +13,14 @@ google-services.json
 # Keep local native module sources despite the parent repository's platform ignores.
 !modules/smart-face-scanner/android/
 !modules/smart-face-scanner/android/**
+modules/smart-face-scanner/android/build/
+modules/smart-face-scanner/android/.gradle/
 !modules/smart-face-scanner/ios/
 !modules/smart-face-scanner/ios/**
+modules/smart-face-scanner/ios/build/
+
+# Android build outputs & binaries
+*.apk
+*.aab
+build/
+.gradle/

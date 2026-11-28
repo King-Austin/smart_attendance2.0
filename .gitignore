@@ -50,9 +50,17 @@ native/android/
 native/ios/
 native/.expo/
 
-# Keep local Expo native module sources
+# Keep local Expo native module sources but ignore module build outputs
 !native/modules/smart-face-scanner/android/**
 !native/modules/smart-face-scanner/ios/**
+native/modules/smart-face-scanner/android/build/
+native/modules/smart-face-scanner/android/.gradle/
+
+# Android build outputs & binaries
+*.apk
+*.aab
+build/
+.gradle/
 
 # Vercel build output
 .vercel/
