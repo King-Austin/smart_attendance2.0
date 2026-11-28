@@ -20,7 +20,10 @@
     "mobile:run": "vite build --config vite.mobile.config.ts && cap sync android && cap run android",
     "build:apk": "npm run mobile:build && cd android && gradlew assembleDebug",
     "upload:apk": "node scripts/upload_apk.cjs",
-    "release:apk": "npm run build:apk && npm run upload:apk"
+    "release:apk": "npm run build:apk && npm run upload:apk",
+    "build:preview": "npm --prefix native run build:preview",
+    "build:dev:client": "npm --prefix native run build:dev",
+    "open:apk": "explorer.exe native\\\\android\\\\app\\\\build\\\\outputs\\\\apk\\\\release"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.1",

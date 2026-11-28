@@ -12,7 +12,12 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "export:android": "expo export --platform android",
     "export:ios": "expo export --platform ios",
-    "check": "npm run typecheck && npm test"
+    "build:local:preview": "cd android && gradlew.bat assembleRelease",
+    "build:local:dev": "cd android && gradlew.bat assembleDebug",
+    "check": "npm run typecheck && npm test",
+    "build:preview": "cd android && gradlew.bat assembleRelease",
+    "build:dev": "cd android && gradlew.bat assembleDebug",
+    "open:apk": "explorer.exe android\\\\app\\\\build\\\\outputs\\\\apk\\\\release"
   },
   "dependencies": {
     "@expo-google-fonts/geist": "0.4.2",
