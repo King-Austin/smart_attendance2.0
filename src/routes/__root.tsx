@@ -16,7 +16,6 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { Toaster } from "@/components/ui/sonner";
 import { OfflineBanner } from "@/components/mobile/OfflineBanner";
 import { AndroidBackHandler } from "@/components/mobile/AndroidBackHandler";
-import { AnimatedSplashScreen } from "@/components/mobile/AnimatedSplashScreen";
 import { reportOperationalError } from "@/lib/operationalError";
 import { ThemeProvider } from "@/hooks/useTheme";
 
@@ -150,7 +149,6 @@ function RootComponent() {
           <a className="skip-link" href="#main-content">
             Skip to main content
           </a>
-          <AnimatedSplashScreen />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
           <Toaster />
