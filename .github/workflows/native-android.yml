@@ -2,7 +2,7 @@ name: React Native Android APK
 
 on:
   push:
-    branches: [feat/react-native-app]
+    branches: [main]
     paths: [native/**, .github/workflows/native-android.yml]
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
       # Public client configuration only. Never put server credentials here.
       EXPO_PUBLIC_SUPABASE_URL: https://jtezcxkjjrrzqakrfukf.supabase.co
       EXPO_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0ZXpjeGtqanJyenFha3JmdWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyMDUzNjYsImV4cCI6MjA3NTc4MTM2Nn0.uJs56vN9vSV2hlAcf196bb5d9TqYl1VeYAZRAa9HZAI
-      EXPO_PUBLIC_BIOMETRIC_API_URL: https://insightface.pharmaloop.org
+      EXPO_PUBLIC_BIOMETRIC_API_URL: https://worship-bold-robert-ascii.trycloudflare.com
       EXPO_PUBLIC_API_BASE_URL: ${{ vars.EXPO_PUBLIC_API_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
