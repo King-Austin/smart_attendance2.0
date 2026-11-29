@@ -361,15 +361,15 @@ export default function Landing() {
                   </div>
                 ) : (
                   <div className="mx-auto max-w-sm overflow-hidden rounded-[2.5rem] border border-border bg-card p-3 shadow-2xl">
-                    <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] border border-border/60 bg-muted">
+                    <div className="relative aspect-[9/18.5] overflow-hidden rounded-[2rem] border border-border/60 bg-muted">
                       <img
-                        src="/smart-attendance-overview.png"
-                        alt="Smart Campus Presence live Android application overview"
+                        src="/app-courses-preview.jpg"
+                        alt="Smart Campus Presence real Android app teaching courses view"
                         className="h-full w-full object-cover object-top"
                       />
                     </div>
                     <div className="py-2.5 text-center font-mono-tabular text-[11px] text-muted-foreground">
-                      Live Android Scanner Runtime (Device Preview)
+                      Assigned Teaching Courses (Native Android App)
                     </div>
                   </div>
                 )}
