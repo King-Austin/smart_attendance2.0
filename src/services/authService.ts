@@ -391,6 +391,11 @@ export const authService = {
   async currentUser(): Promise<UserProfile | null> {
     const supabase = getSupabase();
     if (!supabase) return null;
+    // Wait for Supabase to restore any persisted Capacitor Preferences / localStorage session first.
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    if (!session) return null;
     const {
       data: { user },
       error,

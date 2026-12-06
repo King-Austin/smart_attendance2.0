@@ -21,7 +21,7 @@ describe("checkForAppUpdates", () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          bundleVersion: "2.0.6",
+          bundleVersion: "2.0.7",
           bundleUrl: "https://example.test/bundle.zip",
           nativeVersion: "1.0",
           nativeVersionCode: 1,
@@ -40,7 +40,7 @@ describe("checkForAppUpdates", () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          bundleVersion: "2.0.5",
+          bundleVersion: "2.0.6",
           bundleUrl: "https://example.test/bundle.zip",
           nativeVersion: "1.0",
           nativeVersionCode: 1,

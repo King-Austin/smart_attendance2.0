@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -48,15 +49,19 @@ export default function Landing() {
   const { user, hydrated } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<"receipt" | "device">("receipt");
+  const isNative = Capacitor.isNativePlatform();
 
   useEffect(() => {
-    if (hydrated && user) {
+    if (!hydrated) return;
+    if (user) {
       navigate({ to: getRoleDashboardPath(user.role), replace: true });
+    } else if (isNative) {
+      navigate({ to: "/login", replace: true });
     }
-  }, [user, hydrated, navigate]);
+  }, [user, hydrated, isNative, navigate]);
 
-  // While checking auth status or while redirecting logged-in user, do not render landing
-  if (!hydrated || user) {
+  // While checking auth status, redirecting logged-in users, or inside the native APK, do not render web landing
+  if (!hydrated || user || isNative) {
     return null;
   }
 
