@@ -347,7 +347,10 @@ function EditProfileDialog({
                 label="Faculty"
                 value={form.faculty}
                 options={academic.faculties.map((item) => item.name)}
-                onChange={(v) => { set("faculty", v); set("department", ""); }}
+                onChange={(v) => {
+                  set("faculty", v);
+                  set("department", "");
+                }}
               />
               <PickField
                 label="Department"

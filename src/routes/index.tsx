@@ -71,7 +71,8 @@ export default function Landing() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span className="text-foreground font-semibold">Biometric Node:</span> Online (ArcFace 512-dim ONNX)
+              <span className="text-foreground font-semibold">Biometric Node:</span> Online (ArcFace
+              512-dim ONNX)
             </span>
             <span className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap text-muted-foreground/80">
               <span className="h-1 w-1 rounded-full bg-muted-foreground/40" />
@@ -94,7 +95,10 @@ export default function Landing() {
       {/* ─── EDITORIAL STICKY MASTHEAD ─── */}
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg">
+          <Link
+            to="/"
+            className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-foreground text-background shadow-sm transition-transform duration-200 group-hover:scale-105">
               <ScanFace className="h-5 w-5" aria-hidden />
             </span>
@@ -125,7 +129,12 @@ export default function Landing() {
 
           <div className="flex items-center gap-2.5">
             <ThemeSelector />
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex text-xs font-semibold">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="hidden sm:inline-flex text-xs font-semibold"
+            >
               <Link to="/login" search={{ role: "student" }}>
                 Student Login
               </Link>
@@ -176,9 +185,9 @@ export default function Landing() {
                 </h1>
 
                 <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-muted-foreground text-pretty font-normal">
-                  Paper registers leak identity; remote proxy check-ins spoof location. Smart Campus Presence
-                  binds 512-dimensional facial embeddings with hardware GPS geofencing so class attendance is
-                  mathematically and physically undeniable.
+                  Paper registers leak identity; remote proxy check-ins spoof location. Smart Campus
+                  Presence binds 512-dimensional facial embeddings with hardware GPS geofencing so
+                  class attendance is mathematically and physically undeniable.
                 </p>
 
                 {/* Tactile APK Card */}
@@ -186,8 +195,13 @@ export default function Landing() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <Smartphone className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
-                        <span className="text-sm font-semibold text-foreground">Official Android Release</span>
+                        <Smartphone
+                          className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                          aria-hidden
+                        />
+                        <span className="text-sm font-semibold text-foreground">
+                          Official Android Release
+                        </span>
                         <span className="rounded bg-muted px-1.5 py-0.5 font-mono-tabular text-[10px] text-muted-foreground">
                           v2.0
                         </span>
@@ -197,7 +211,11 @@ export default function Landing() {
                       </p>
                     </div>
 
-                    <Button asChild size="default" className="rounded-xl px-5 font-semibold shrink-0 shadow-sm">
+                    <Button
+                      asChild
+                      size="default"
+                      className="rounded-xl px-5 font-semibold shrink-0 shadow-sm"
+                    >
                       <a
                         href={ANDROID_APK_DOWNLOAD_URL}
                         target="_blank"
@@ -272,14 +290,24 @@ export default function Landing() {
                     {/* Student & Course Ledger Header */}
                     <div className="mt-5 grid grid-cols-2 gap-4 rounded-xl bg-muted/40 p-4 font-mono-tabular text-xs">
                       <div>
-                        <div className="text-[10px] uppercase text-muted-foreground">Candidate Identity</div>
+                        <div className="text-[10px] uppercase text-muted-foreground">
+                          Candidate Identity
+                        </div>
                         <div className="mt-1 font-semibold text-foreground">NWOKAFOR, CHUKWUDI</div>
-                        <div className="text-[11px] text-muted-foreground">REG: 2021/EG/CSC/0481</div>
+                        <div className="text-[11px] text-muted-foreground">
+                          REG: 2021/EG/CSC/0481
+                        </div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase text-muted-foreground">Target Lecture</div>
-                        <div className="mt-1 font-semibold text-foreground">CSC 401 — DISTRIBUTED SYSTEMS</div>
-                        <div className="text-[11px] text-muted-foreground">Prof. E. C. Okeke · LT 2</div>
+                        <div className="text-[10px] uppercase text-muted-foreground">
+                          Target Lecture
+                        </div>
+                        <div className="mt-1 font-semibold text-foreground">
+                          CSC 401 — DISTRIBUTED SYSTEMS
+                        </div>
+                        <div className="text-[11px] text-muted-foreground">
+                          Prof. E. C. Okeke · LT 2
+                        </div>
                       </div>
                     </div>
 
@@ -292,12 +320,16 @@ export default function Landing() {
                             <MapPin className="h-4 w-4" />
                           </span>
                           <div>
-                            <div className="text-xs font-semibold text-foreground">Classroom Geofence Boundary</div>
+                            <div className="text-xs font-semibold text-foreground">
+                              Classroom Geofence Boundary
+                            </div>
                             <div className="mt-0.5 font-mono-tabular text-[11px] text-muted-foreground">
                               UNIZIK Engr Complex: 6.2441° N, 7.1189° E
                             </div>
                             <div className="mt-1 flex items-center gap-2 text-[11px] font-mono-tabular">
-                              <span className="text-emerald-600 dark:text-emerald-400 font-medium">Delta: 18.4m</span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                                Delta: 18.4m
+                              </span>
                               <span className="text-muted-foreground">/ 150m allowed</span>
                             </div>
                           </div>
@@ -314,12 +346,16 @@ export default function Landing() {
                             <ScanFace className="h-4 w-4" />
                           </span>
                           <div>
-                            <div className="text-xs font-semibold text-foreground">512-Dim ArcFace Biometric Match</div>
+                            <div className="text-xs font-semibold text-foreground">
+                              512-Dim ArcFace Biometric Match
+                            </div>
                             <div className="mt-0.5 font-mono-tabular text-[11px] text-muted-foreground">
                               Model: InsightFace MobileFaceNet ONNX
                             </div>
                             <div className="mt-1 flex items-center gap-2 text-[11px] font-mono-tabular">
-                              <span className="text-emerald-600 dark:text-emerald-400 font-medium">Similarity: 0.864</span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                                Similarity: 0.864
+                              </span>
                               <span className="text-muted-foreground">/ Threshold ≥ 0.750</span>
                             </div>
                           </div>
@@ -336,7 +372,9 @@ export default function Landing() {
                             <Lock className="h-4 w-4" />
                           </span>
                           <div>
-                            <div className="text-xs font-semibold text-foreground">Anti-Tamper & Mock GPS Audit</div>
+                            <div className="text-xs font-semibold text-foreground">
+                              Anti-Tamper & Mock GPS Audit
+                            </div>
                             <div className="mt-0.5 font-mono-tabular text-[11px] text-muted-foreground">
                               Mock Location: FALSE · Device Integrity: PASSED
                             </div>
@@ -393,8 +431,9 @@ export default function Landing() {
                 </span>
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                Biometrics without location lets absent students check in remotely. Location without biometrics
-                lets one student carry five phones into the hall. Smart Campus Presence insists on both.
+                Biometrics without location lets absent students check in remotely. Location without
+                biometrics lets one student carry five phones into the hall. Smart Campus Presence
+                insists on both.
               </p>
             </div>
 
@@ -415,9 +454,9 @@ export default function Landing() {
                     Hardware GPS Geofence Perimeter
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    When the lecturer opens attendance, the lecture theater centroid is pinned. The student app
-                    queries the device GNSS chip directly, calculates Haversine geodesic distance, and rejects
-                    any check-in beyond the 150m radius.
+                    When the lecturer opens attendance, the lecture theater centroid is pinned. The
+                    student app queries the device GNSS chip directly, calculates Haversine geodesic
+                    distance, and rejects any check-in beyond the 150m radius.
                   </p>
 
                   <div className="mt-6 space-y-2 border-t border-border/60 pt-4 font-mono-tabular text-xs text-muted-foreground">
@@ -437,7 +476,8 @@ export default function Landing() {
                 </div>
 
                 <div className="mt-8 rounded-xl bg-muted/40 p-3.5 font-mono-tabular text-xs text-muted-foreground">
-                  "If you are not physically seated in the hall, the biometric camera will not even arm."
+                  "If you are not physically seated in the hall, the biometric camera will not even
+                  arm."
                 </div>
               </article>
 
@@ -457,9 +497,9 @@ export default function Landing() {
                     512-Dimensional Facial Embedding
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    The camera captures an aligned facial crop and processes it through the InsightFace
-                    neural model. A dense 512-float vector is extracted and compared against the student's
-                    enrolled biometric signature using cosine similarity.
+                    The camera captures an aligned facial crop and processes it through the
+                    InsightFace neural model. A dense 512-float vector is extracted and compared
+                    against the student's enrolled biometric signature using cosine similarity.
                   </p>
 
                   <div className="mt-6 space-y-2 border-t border-border/60 pt-4 font-mono-tabular text-xs text-muted-foreground">
@@ -473,13 +513,16 @@ export default function Landing() {
                     </div>
                     <div className="flex justify-between">
                       <span>Storage Security:</span>
-                      <span className="text-foreground font-medium">Vector-only (no raw photos kept)</span>
+                      <span className="text-foreground font-medium">
+                        Vector-only (no raw photos kept)
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-8 rounded-xl bg-muted/40 p-3.5 font-mono-tabular text-xs text-muted-foreground">
-                  "Raw photos are never stored. The math recognizes your facial geometry, not your snapshot."
+                  "Raw photos are never stored. The math recognizes your facial geometry, not your
+                  snapshot."
                 </div>
               </article>
             </div>
@@ -554,7 +597,8 @@ export default function Landing() {
                 </h2>
               </div>
               <p className="max-w-md text-sm text-muted-foreground leading-relaxed">
-                Every transaction follows a strict 4-stage pipeline that neither student nor third-party script can tamper with.
+                Every transaction follows a strict 4-stage pipeline that neither student nor
+                third-party script can tamper with.
               </p>
             </div>
 
@@ -568,8 +612,8 @@ export default function Landing() {
                     Lecturer Beacon Initiated
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    Lecturer opens attendance from their dashboard. The system records hall coordinates and
-                    generates a short-lived session token with active time window.
+                    Lecturer opens attendance from their dashboard. The system records hall
+                    coordinates and generates a short-lived session token with active time window.
                   </p>
                 </div>
                 <div className="mt-6 border-t border-border/60 pt-3 text-[11px] font-mono-tabular text-muted-foreground">
@@ -586,8 +630,8 @@ export default function Landing() {
                     Geofence Handshake
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    Student taps "Check In" on their Android device. Hardware GPS coordinates are validated
-                    against the hall centroid. If outside 150m, verification aborts.
+                    Student taps "Check In" on their Android device. Hardware GPS coordinates are
+                    validated against the hall centroid. If outside 150m, verification aborts.
                   </p>
                 </div>
                 <div className="mt-6 border-t border-border/60 pt-3 text-[11px] font-mono-tabular text-muted-foreground">
@@ -604,8 +648,9 @@ export default function Landing() {
                     On-Device Facial Matching
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    The camera captures the student's face. The 512-dim embedding is extracted and compared
-                    against the enrolled biometric profile. Similarity must satisfy ≥ 0.750.
+                    The camera captures the student's face. The 512-dim embedding is extracted and
+                    compared against the enrolled biometric profile. Similarity must satisfy ≥
+                    0.750.
                   </p>
                 </div>
                 <div className="mt-6 border-t border-border/60 pt-3 text-[11px] font-mono-tabular text-muted-foreground">
@@ -622,8 +667,9 @@ export default function Landing() {
                     Real-time Ledger Commit
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    A cryptographically stamped record is stored in Supabase with PostGIS coordinates, confidence
-                    score, and timestamp. The lecturer's live roster updates instantly.
+                    A cryptographically stamped record is stored in Supabase with PostGIS
+                    coordinates, confidence score, and timestamp. The lecturer's live roster updates
+                    instantly.
                   </p>
                 </div>
                 <div className="mt-6 border-t border-border/60 pt-3 text-[11px] font-mono-tabular text-emerald-600 dark:text-emerald-400">
@@ -644,12 +690,13 @@ export default function Landing() {
             <h2 className="mt-6 font-editorial text-[clamp(2.2rem,6vw,4.5rem)] font-normal leading-[1.05] tracking-tight text-background text-balance max-w-3xl mx-auto">
               Roll call is solved.
               <br />
-              <span className="font-editorial italic text-amber-400">Lecturers lecture.</span> Students learn.
+              <span className="font-editorial italic text-amber-400">Lecturers lecture.</span>{" "}
+              Students learn.
             </h2>
 
             <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-background/70 leading-relaxed font-normal">
-              Eliminate paper sign-up sheets, wasted lecture hours, and attendance disputes. Deployed for Nnamdi
-              Azikiwe University with native mobile resilience.
+              Eliminate paper sign-up sheets, wasted lecture hours, and attendance disputes.
+              Deployed for Nnamdi Azikiwe University with native mobile resilience.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

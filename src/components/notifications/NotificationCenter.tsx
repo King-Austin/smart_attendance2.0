@@ -115,7 +115,7 @@ export function NotificationCenter() {
     notificationService.markAsRead(notification.id);
     if (notification.link) {
       setOpen(false);
-      void router.navigate({ to: notification.link as any });
+      void router.navigate({ to: notification.link as never });
     }
   };
 

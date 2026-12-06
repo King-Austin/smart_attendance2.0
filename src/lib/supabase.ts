@@ -35,32 +35,44 @@ function createBrowserClient(): SupabaseClient | null {
           try {
             const { value } = await Preferences.get({ key });
             if (value !== null && value !== undefined) return value;
-          } catch {}
+          } catch {
+            // Native Preferences unavailable; fall back to localStorage
+          }
           if (typeof window !== "undefined") {
             try {
               return localStorage.getItem(key);
-            } catch {}
+            } catch {
+              // Ignore storage access errors
+            }
           }
           return null;
         },
         setItem: async (key: string, value: string): Promise<void> => {
           try {
             await Preferences.set({ key, value });
-          } catch {}
+          } catch {
+            // Ignore native Preferences errors
+          }
           if (typeof window !== "undefined") {
             try {
               localStorage.setItem(key, value);
-            } catch {}
+            } catch {
+              // Ignore storage access errors
+            }
           }
         },
         removeItem: async (key: string): Promise<void> => {
           try {
             await Preferences.remove({ key });
-          } catch {}
+          } catch {
+            // Ignore native Preferences errors
+          }
           if (typeof window !== "undefined") {
             try {
               localStorage.removeItem(key);
-            } catch {}
+            } catch {
+              // Ignore storage access errors
+            }
           }
         },
       },

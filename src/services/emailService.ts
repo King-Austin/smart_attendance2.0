@@ -19,7 +19,13 @@ function getSessionStartEndpoint(): string {
 }
 
 export interface WelcomeEmailParams {
-  type: "student_welcome" | "lecturer_pending" | "lecturer_approved" | "lecturer_rejected" | "admin_welcome" | "admin_new_lecturer_alert";
+  type:
+    | "student_welcome"
+    | "lecturer_pending"
+    | "lecturer_approved"
+    | "lecturer_rejected"
+    | "admin_welcome"
+    | "admin_new_lecturer_alert";
   email: string;
   name: string;
   regNumber?: string;
@@ -31,14 +37,30 @@ export interface WelcomeEmailParams {
 }
 
 export const emailService = {
-  async sendGuardianEmail(action: "registration_confirmation" | "consecutive_absence", courseId?: string): Promise<EmailDispatchResult & { skippedCount?: number; failedCount?: number }> {
+  async sendGuardianEmail(
+    action: "registration_confirmation" | "consecutive_absence",
+    courseId?: string,
+  ): Promise<EmailDispatchResult & { skippedCount?: number; failedCount?: number }> {
     const supabase = getSupabase();
     const { data } = supabase ? await supabase.auth.getSession() : { data: { session: null } };
     const token = data.session?.access_token;
     if (!token) return { success: false, sentCount: 0, error: "Authentication is required." };
-    const response = await fetch("/api/email/guardian", { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ action, courseId }) });
-    const result = await response.json().catch(() => ({})) as EmailDispatchResult & { skippedCount?: number; failedCount?: number };
-    return { success: response.ok && result.success === true, sentCount: Number(result.sentCount ?? 0), skippedCount: Number(result.skippedCount ?? 0), failedCount: Number(result.failedCount ?? 0), error: result.error };
+    const response = await fetch("/api/email/guardian", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action, courseId }),
+    });
+    const result = (await response.json().catch(() => ({}))) as EmailDispatchResult & {
+      skippedCount?: number;
+      failedCount?: number;
+    };
+    return {
+      success: response.ok && result.success === true,
+      sentCount: Number(result.sentCount ?? 0),
+      skippedCount: Number(result.skippedCount ?? 0),
+      failedCount: Number(result.failedCount ?? 0),
+      error: result.error,
+    };
   },
   async sendWelcomeEmail(payload: WelcomeEmailParams): Promise<EmailDispatchResult> {
     try {
@@ -71,7 +93,9 @@ export const emailService = {
     }
   },
 
-  async sendSessionStartEmail({ sessionId }: SendSessionStartEmailParams): Promise<EmailDispatchResult> {
+  async sendSessionStartEmail({
+    sessionId,
+  }: SendSessionStartEmailParams): Promise<EmailDispatchResult> {
     const supabase = getSupabase();
     if (!supabase) {
       return { success: false, sentCount: 0, error: "Supabase is not configured." };

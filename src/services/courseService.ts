@@ -133,30 +133,50 @@ export const CourseService = {
     if (!supabase) throw new Error("Database client not available");
     const clean = name.trim();
     if (!clean) throw new Error("Faculty name is required.");
-    const { data, error } = await supabase.from("faculties").insert({ name: clean }).select("id,name").single();
+    const { data, error } = await supabase
+      .from("faculties")
+      .insert({ name: clean })
+      .select("id,name")
+      .single();
     if (error) throw new Error(error.message);
     return data as { id: string; name: string };
   },
-  async getDepartmentsByFaculty(facultyId: string): Promise<{ id: string; name: string; facultyId: string }[]> {
+  async getDepartmentsByFaculty(
+    facultyId: string,
+  ): Promise<{ id: string; name: string; facultyId: string }[]> {
     const supabase = getSupabase();
     if (!supabase) throw new Error("Database client not available");
-    const { data, error } = await supabase.from("departments").select("id,name,faculty_id").eq("faculty_id", facultyId).order("name");
+    const { data, error } = await supabase
+      .from("departments")
+      .select("id,name,faculty_id")
+      .eq("faculty_id", facultyId)
+      .order("name");
     if (error) throw new Error(error.message);
     return (data ?? []).map((row) => ({ id: row.id, name: row.name, facultyId: row.faculty_id }));
   },
   async getAllDepartments(): Promise<{ id: string; name: string; facultyId: string }[]> {
     const supabase = getSupabase();
     if (!supabase) throw new Error("Database client not available");
-    const { data, error } = await supabase.from("departments").select("id,name,faculty_id").order("name");
+    const { data, error } = await supabase
+      .from("departments")
+      .select("id,name,faculty_id")
+      .order("name");
     if (error) throw new Error(error.message);
     return (data ?? []).map((row) => ({ id: row.id, name: row.name, facultyId: row.faculty_id }));
   },
-  async createDepartment(facultyId: string, name: string): Promise<{ id: string; name: string; facultyId: string }> {
+  async createDepartment(
+    facultyId: string,
+    name: string,
+  ): Promise<{ id: string; name: string; facultyId: string }> {
     const supabase = getSupabase();
     if (!supabase) throw new Error("Database client not available");
     const clean = name.trim();
     if (!facultyId || !clean) throw new Error("Select a faculty and enter a department name.");
-    const { data, error } = await supabase.from("departments").insert({ faculty_id: facultyId, name: clean }).select("id,name,faculty_id").single();
+    const { data, error } = await supabase
+      .from("departments")
+      .insert({ faculty_id: facultyId, name: clean })
+      .select("id,name,faculty_id")
+      .single();
     if (error) throw new Error(error.message);
     return { id: data.id, name: data.name, facultyId: data.faculty_id };
   },
@@ -190,11 +210,7 @@ export const CourseService = {
 
     const row = normalizeCourse(course);
 
-    const { data, error } = await supabase
-      .from("courses")
-      .insert(row)
-      .select("*")
-      .single();
+    const { data, error } = await supabase.from("courses").insert(row).select("*").single();
 
     if (error) throw new Error(error.message);
     resetCourses();
@@ -213,10 +229,7 @@ export const CourseService = {
       codes.add(row.code);
     }
 
-    const { data, error } = await supabase
-      .from("courses")
-      .insert(rows)
-      .select("*");
+    const { data, error } = await supabase.from("courses").insert(rows).select("*");
 
     if (error) throw new Error(error.message);
     resetCourses();

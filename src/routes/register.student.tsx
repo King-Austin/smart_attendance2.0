@@ -112,7 +112,8 @@ function StudentRegistration() {
 
   const validateStep1 = () => {
     if (!form.name || !form.regNumber || !form.email) return "Complete all required fields.";
-    if (scan.regNumberTaken) return "Registration number is already registered. Please check or sign in.";
+    if (scan.regNumberTaken)
+      return "Registration number is already registered. Please check or sign in.";
     if (scan.emailTaken) return "Email address is already registered. Please sign in instead.";
     if (form.password.length < 6) return "Password must be at least 6 characters.";
     if (form.password !== form.confirm) return "Passwords do not match.";
@@ -207,7 +208,11 @@ function StudentRegistration() {
 
   if (done) {
     return (
-      <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-background px-4 outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-screen items-center justify-center bg-background px-4 outline-none"
+      >
         <Card className="w-full max-w-md">
           <CardContent className="p-8 text-center">
             <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden />
@@ -226,7 +231,11 @@ function StudentRegistration() {
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-background px-4 py-10 outline-none">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-background px-4 py-10 outline-none"
+    >
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <div>
           <Button asChild variant="ghost" size="sm">

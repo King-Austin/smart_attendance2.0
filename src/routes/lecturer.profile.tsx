@@ -162,7 +162,13 @@ function EditLecturerDialog({ open, onOpenChange, profile, onSaved }: EditLectur
 
           <div className="space-y-1.5">
             <Label htmlFor="lect-faculty">Faculty</Label>
-            <Select value={faculty} onValueChange={(value) => { setFaculty(value); setDepartment(""); }}>
+            <Select
+              value={faculty}
+              onValueChange={(value) => {
+                setFaculty(value);
+                setDepartment("");
+              }}
+            >
               <SelectTrigger id="lect-faculty">
                 <SelectValue placeholder="Select faculty" />
               </SelectTrigger>

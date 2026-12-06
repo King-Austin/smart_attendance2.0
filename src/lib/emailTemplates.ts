@@ -73,7 +73,12 @@ function escapeHtml(str?: string | null): string {
     .replace(/'/g, "&#039;");
 }
 
-export function getGuardianRegistrationEmail(params: { guardianName: string; studentName: string; regNumber?: string; department?: string }) {
+export function getGuardianRegistrationEmail(params: {
+  guardianName: string;
+  studentName: string;
+  regNumber?: string;
+  department?: string;
+}) {
   const guardian = escapeHtml(params.guardianName);
   const student = escapeHtml(params.studentName);
   return {
@@ -82,7 +87,13 @@ export function getGuardianRegistrationEmail(params: { guardianName: string; stu
   };
 }
 
-export function getGuardianAbsenceEmail(params: { guardianName: string; studentName: string; courseCode: string; courseTitle: string; absenceCount: number }) {
+export function getGuardianAbsenceEmail(params: {
+  guardianName: string;
+  studentName: string;
+  courseCode: string;
+  courseTitle: string;
+  absenceCount: number;
+}) {
   const student = escapeHtml(params.studentName);
   return {
     subject: `Attendance warning for ${student}: ${escapeHtml(params.courseCode)}`,
@@ -101,7 +112,10 @@ export interface StudentWelcomeParams {
   appUrl?: string;
 }
 
-export function getStudentWelcomeEmail(params: StudentWelcomeParams): { subject: string; html: string } {
+export function getStudentWelcomeEmail(params: StudentWelcomeParams): {
+  subject: string;
+  html: string;
+} {
   const name = escapeHtml(params.name);
   const regNumber = escapeHtml(params.regNumber);
   const appUrl = params.appUrl || "http://localhost:5173";
@@ -211,7 +225,10 @@ export interface LecturerPendingParams {
   appUrl?: string;
 }
 
-export function getLecturerPendingEmail(params: LecturerPendingParams): { subject: string; html: string } {
+export function getLecturerPendingEmail(params: LecturerPendingParams): {
+  subject: string;
+  html: string;
+} {
   const name = escapeHtml(params.name);
   const staffId = escapeHtml(params.staffId);
   const appUrl = params.appUrl || "http://localhost:5173";
@@ -291,7 +308,10 @@ export interface LecturerApprovedParams {
   appUrl?: string;
 }
 
-export function getLecturerApprovedEmail(params: LecturerApprovedParams): { subject: string; html: string } {
+export function getLecturerApprovedEmail(params: LecturerApprovedParams): {
+  subject: string;
+  html: string;
+} {
   const name = escapeHtml(params.name);
   const staffId = escapeHtml(params.staffId);
   const appUrl = params.appUrl || "http://localhost:5173";
@@ -359,7 +379,10 @@ export interface LecturerRejectedParams {
   appUrl?: string;
 }
 
-export function getLecturerRejectedEmail(params: LecturerRejectedParams): { subject: string; html: string } {
+export function getLecturerRejectedEmail(params: LecturerRejectedParams): {
+  subject: string;
+  html: string;
+} {
   const name = escapeHtml(params.name);
   const reason = escapeHtml(params.reason);
 
@@ -420,7 +443,10 @@ export interface AdminWelcomeParams {
   appUrl?: string;
 }
 
-export function getAdminWelcomeEmail(params: AdminWelcomeParams): { subject: string; html: string } {
+export function getAdminWelcomeEmail(params: AdminWelcomeParams): {
+  subject: string;
+  html: string;
+} {
   const name = escapeHtml(params.name);
   const appUrl = params.appUrl || "http://localhost:5173";
 
@@ -487,7 +513,10 @@ export interface AdminNewLecturerAlertParams {
   appUrl?: string;
 }
 
-export function getAdminNewLecturerAlertEmail(params: AdminNewLecturerAlertParams): { subject: string; html: string } {
+export function getAdminNewLecturerAlertEmail(params: AdminNewLecturerAlertParams): {
+  subject: string;
+  html: string;
+} {
   const lecturerName = escapeHtml(params.lecturerName);
   const lecturerEmail = escapeHtml(params.lecturerEmail);
   const staffId = escapeHtml(params.staffId);

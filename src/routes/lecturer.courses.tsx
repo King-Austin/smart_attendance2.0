@@ -150,7 +150,10 @@ function LecturerCourses() {
               size="sm"
               onClick={handleOpenManage}
               disabled={isPending}
-              className={cn("mt-3.5 h-8 rounded-xl text-xs", isPending && "opacity-60 cursor-not-allowed")}
+              className={cn(
+                "mt-3.5 h-8 rounded-xl text-xs",
+                isPending && "opacity-60 cursor-not-allowed",
+              )}
             >
               <Plus className="mr-1.5 h-3.5 w-3.5" />
               Assign Courses
@@ -312,7 +315,9 @@ function ManageCoursesDialog({
             c.level === level &&
             (c.code.toLowerCase().includes(query.toLowerCase()) ||
               c.title.toLowerCase().includes(query.toLowerCase()) ||
-              (c.alternateCodes ?? []).some((code) => code.toLowerCase().includes(query.toLowerCase()))),
+              (c.alternateCodes ?? []).some((code) =>
+                code.toLowerCase().includes(query.toLowerCase()),
+              )),
         )
         .sort((a, b) => a.code.localeCompare(b.code)),
     [courses, department, semester, level, query],

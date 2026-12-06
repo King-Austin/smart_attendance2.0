@@ -8,7 +8,9 @@ export const academicService = {
     if (error) throw new Error(error.message);
     return {
       levels: Array.from(new Set((data ?? []).map((row) => row.level).filter(Boolean))) as string[],
-      semesters: Array.from(new Set((data ?? []).map((row) => row.semester).filter(Boolean))) as string[],
+      semesters: Array.from(
+        new Set((data ?? []).map((row) => row.semester).filter(Boolean)),
+      ) as string[],
     };
   },
 };

@@ -362,8 +362,7 @@ export const biometricService = {
 
         if (!error) {
           const row = (Array.isArray(data) ? data[0] : data) as
-            | { duplicate?: boolean; similarity?: number }
-            | undefined;
+            { duplicate?: boolean; similarity?: number } | undefined;
           const duplicate = Boolean(row?.duplicate);
           const similarity = Number(row?.similarity ?? 0);
 

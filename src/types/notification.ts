@@ -14,6 +14,6 @@ export interface AppNotification {
     sessionId?: string;
     courseCode?: string;
     turnoutPct?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   };
 }

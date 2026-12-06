@@ -91,7 +91,8 @@ function AdminAuthPage() {
 
     if (regPasscode.trim() !== expectedKey) {
       toast.error("Access Denied", {
-        description: "Invalid Admin Security Passcode. Contact the institutional system administrator.",
+        description:
+          "Invalid Admin Security Passcode. Contact the institutional system administrator.",
       });
       return;
     }
@@ -125,7 +126,11 @@ function AdminAuthPage() {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-background px-4 py-10 outline-none">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex min-h-screen items-center justify-center bg-background px-4 py-10 outline-none"
+    >
       <div className="w-full max-w-md">
         {/* Brand Link */}
         <Link to="/" className="mb-6 flex items-center justify-center gap-2">

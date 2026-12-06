@@ -76,7 +76,8 @@ function LecturerRegistration() {
         }
       })
       .catch((reason) => {
-        if (!cancelled) setError(reason instanceof Error ? reason.message : "Faculties could not be loaded.");
+        if (!cancelled)
+          setError(reason instanceof Error ? reason.message : "Faculties could not be loaded.");
       });
     return () => {
       cancelled = true;
@@ -127,7 +128,11 @@ function LecturerRegistration() {
 
   if (done) {
     return (
-      <main id="main-content" tabIndex={-1} className="flex min-h-screen items-center justify-center bg-background px-4 outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-screen items-center justify-center bg-background px-4 outline-none"
+      >
         <Card className="w-full max-w-md">
           <CardContent className="p-8 text-center">
             <CheckCircle2 className="mx-auto h-14 w-14 text-success" aria-hidden />
@@ -146,7 +151,11 @@ function LecturerRegistration() {
   }
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-background px-4 py-10 outline-none">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-background px-4 py-10 outline-none"
+    >
       <div className="mx-auto w-full max-w-xl space-y-6">
         <div>
           <Button asChild variant="ghost" size="sm">
@@ -222,7 +231,13 @@ function LecturerRegistration() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="lecturer-faculty">Faculty</Label>
-                <Select value={form.faculty} onValueChange={(v) => { set("faculty", v); set("department", ""); }}>
+                <Select
+                  value={form.faculty}
+                  onValueChange={(v) => {
+                    set("faculty", v);
+                    set("department", "");
+                  }}
+                >
                   <SelectTrigger id="lecturer-faculty" name="faculty">
                     <SelectValue />
                   </SelectTrigger>
@@ -237,7 +252,11 @@ function LecturerRegistration() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="lecturer-department">Department</Label>
-                <Select value={form.department} onValueChange={(v) => set("department", v)} disabled={!form.faculty || departments.length === 0}>
+                <Select
+                  value={form.department}
+                  onValueChange={(v) => set("department", v)}
+                  disabled={!form.faculty || departments.length === 0}
+                >
                   <SelectTrigger id="lecturer-department" name="department">
                     <SelectValue />
                   </SelectTrigger>

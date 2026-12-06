@@ -104,8 +104,8 @@ const config: ExpoConfig = {
     supabaseAnonKey:
       process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ||
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0ZXpjeGtqanJyenFha3JmdWtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyMDUzNjYsImV4cCI6MjA3NTc4MTM2Nn0.uJs56vN9vSV2hlAcf196bb5d9TqYl1VeYAZRAa9HZAI",
-    apiBase: process.env.EXPO_PUBLIC_API_BASE_URL || "https://insightface.pharmaloop.org",
-    biometricBase: process.env.EXPO_PUBLIC_BIOMETRIC_API_URL || "https://insightface.pharmaloop.org",
+    apiBase: process.env.EXPO_PUBLIC_API_BASE_URL || "https://worship-bold-robert-ascii.trycloudflare.com",
+    biometricBase: process.env.EXPO_PUBLIC_BIOMETRIC_API_URL || "https://worship-bold-robert-ascii.trycloudflare.com",
   },
 };
 export default config;

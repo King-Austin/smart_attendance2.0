@@ -110,10 +110,7 @@ export const Route = createFileRoute("/api/email/welcome")({
               const sb = getAdminClient();
               let adminEmails: string[] = [];
               if (sb) {
-                const { data } = await sb
-                  .from("profiles")
-                  .select("email")
-                  .eq("role", "admin");
+                const { data } = await sb.from("profiles").select("email").eq("role", "admin");
                 if (data && data.length > 0) {
                   adminEmails = data.map((d) => d.email).filter(Boolean);
                 }
@@ -136,7 +133,11 @@ export const Route = createFileRoute("/api/email/welcome")({
                 });
               }
 
-              return json({ ok: lecturerResult.success, id: lecturerResult.id, error: lecturerResult.error });
+              return json({
+                ok: lecturerResult.success,
+                id: lecturerResult.id,
+                error: lecturerResult.error,
+              });
             }
 
             case "lecturer_approved": {

@@ -20,7 +20,9 @@ export interface ResendResponse {
   };
 }
 
-export async function sendEmailDirect(payload: SendEmailPayload): Promise<{ success: boolean; id?: string; error?: string }> {
+export async function sendEmailDirect(
+  payload: SendEmailPayload,
+): Promise<{ success: boolean; id?: string; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
@@ -28,19 +30,15 @@ export async function sendEmailDirect(payload: SendEmailPayload): Promise<{ succ
     return { success: false, error: "Resend API key is not configured." };
   }
 
-  const senderEmail =
-    process.env.RESEND_FROM_EMAIL ||
-    "support@websyncdigital.com.ng";
+  const senderEmail = process.env.RESEND_FROM_EMAIL || "support@websyncdigital.com.ng";
 
-  const senderName =
-    process.env.EMAIL_SENDER_NAME ||
-    "Smart Campus Presence";
+  const senderName = process.env.EMAIL_SENDER_NAME || "Smart Campus Presence";
 
   const fromFormatted = payload.from || `${senderName} <${senderEmail}>`;
 
   try {
     const recipients = Array.isArray(payload.to) ? payload.to : [payload.to];
-    
+
     // Filter out invalid/empty email recipients
     const validRecipients = recipients.filter((email) => email && email.includes("@"));
     if (validRecipients.length === 0) {
