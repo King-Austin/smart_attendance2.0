@@ -28,6 +28,10 @@ const config: CapacitorConfig = {
     App: {
       // Allow callbacks to be registered for app URL open / back button events.
     },
+    CapacitorUpdater: {
+      // Self-hosted OTA updates via Supabase Storage (app-releases bucket).
+      autoUpdate: false,
+    },
   },
 };
 

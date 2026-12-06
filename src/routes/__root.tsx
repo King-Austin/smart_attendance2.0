@@ -8,8 +8,10 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { Capacitor } from "@capacitor/core";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { Analytics } from "@vercel/analytics/react";
+import { toast } from "sonner";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/hooks/useAuth";
@@ -17,6 +19,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { OfflineBanner } from "@/components/mobile/OfflineBanner";
 import { AndroidBackHandler } from "@/components/mobile/AndroidBackHandler";
 import { reportOperationalError } from "@/lib/operationalError";
+import { notifyAppReadyOnBoot, runLaunchAutoUpdate } from "@/services/appUpdateService";
 import { ThemeProvider } from "@/hooks/useTheme";
 
 const themeInitScript = `(function(){try{var key="smart-attendance-theme";var value=localStorage.getItem(key);var preference=value==="light"||value==="dark"||value==="system"?value:"system";var dark=preference==="dark"||(preference==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);document.documentElement.style.colorScheme=dark?"dark":"light";document.documentElement.dataset.theme=preference}catch(e){}})();`;
@@ -147,6 +150,10 @@ function RootComponent() {
         severity: "warning",
       }),
     );
+
+    // Mark current OTA bundle as healthy and run background auto-update check on native
+    void notifyAppReadyOnBoot();
+    void runLaunchAutoUpdate();
   }, []);
 
   return (

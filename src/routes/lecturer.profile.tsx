@@ -4,6 +4,7 @@ import { Loader2, Pencil, User } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { AppUpdateCard } from "@/components/mobile/AppUpdateCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -82,6 +83,10 @@ function LecturerProfilePage() {
           </dl>
         </CardContent>
       </Card>
+
+      <div className="mt-4">
+        <AppUpdateCard />
+      </div>
 
       <EditLecturerDialog
         open={editing}

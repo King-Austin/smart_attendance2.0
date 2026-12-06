@@ -16,6 +16,7 @@ import {
 import { toast } from "sonner";
 import { AppShell } from "@/components/layout/AppShell";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { AppUpdateCard } from "@/components/mobile/AppUpdateCard";
 import { CameraCaptureMock } from "@/components/verification/CameraCaptureMock";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -206,6 +207,8 @@ function StudentProfilePage() {
             </StatusBadge>
           </CardContent>
         </Card>
+
+        <AppUpdateCard />
       </div>
 
       <EditProfileDialog
