@@ -1,5 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { mapBiometricResponseError } from "./biometricService";
+import { analyzeImageLighting, mapBiometricResponseError } from "./biometricService";
+
+function makeFrame(
+  width: number,
+  height: number,
+  pixelFn: (x: number, y: number) => [number, number, number],
+): ImageData {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const [r, g, b] = pixelFn(x, y);
+      const i = (y * width + x) * 4;
+      data[i] = r;
+      data[i + 1] = g;
+      data[i + 2] = b;
+      data[i + 3] = 255;
+    }
+  }
+  return { data, width, height, colorSpace: "srgb" } as ImageData;
+}
 
 afterEach(() => {
   vi.useRealTimers();
@@ -49,5 +68,25 @@ describe("biometric response error mapping", () => {
     const request = biometricService.enroll("encoded-image");
     await vi.advanceTimersByTimeAsync(15_000);
     await expect(request).resolves.toMatchObject({ ok: false, code: "request_timeout" });
+  });
+});
+
+describe("analyzeImageLighting", () => {
+  it("accepts artificially lit center face even when indoor background is dark", () => {
+    const frame = makeFrame(40, 40, (x, y) => {
+      const inCenter = x >= 10 && x < 30 && y >= 6 && y < 34;
+      return inCenter ? [80, 62, 50] : [12, 12, 14];
+    });
+    expect(analyzeImageLighting(frame).status).toBe("good");
+  });
+
+  it("rejects pitch-dark frames", () => {
+    const frame = makeFrame(40, 40, () => [12, 12, 12]);
+    expect(analyzeImageLighting(frame).status).toBe("too_dark");
+  });
+
+  it("rejects overexposed glare frames", () => {
+    const frame = makeFrame(40, 40, () => [250, 250, 250]);
+    expect(analyzeImageLighting(frame).status).toBe("too_bright");
   });
 });

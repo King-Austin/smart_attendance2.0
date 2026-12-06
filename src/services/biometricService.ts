@@ -29,20 +29,41 @@ export interface LightingResult {
 }
 
 export function analyzeImageLighting(imageData: ImageData): LightingResult {
-  const data = imageData.data;
-  let totalLuminance = 0;
-  const count = data.length / 4;
+  const { data, width, height } = imageData;
+  const hasDimensions = width > 0 && height > 0;
+  const xStart = hasDimensions ? Math.floor(width * 0.25) : 0;
+  const xEnd = hasDimensions ? Math.ceil(width * 0.75) : 0;
+  const yStart = hasDimensions ? Math.floor(height * 0.15) : 0;
+  const yEnd = hasDimensions ? Math.ceil(height * 0.85) : 0;
 
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
-    totalLuminance += 0.299 * r + 0.587 * g + 0.114 * b;
+  let totalLuminance = 0;
+  let peakLuminance = 0;
+  let count = 0;
+
+  if (hasDimensions) {
+    // Measure the center face oval region so dim indoor backgrounds do not trigger false "too dark" errors.
+    for (let y = yStart; y < yEnd; y++) {
+      for (let x = xStart; x < xEnd; x++) {
+        const i = (y * width + x) * 4;
+        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        totalLuminance += lum;
+        if (lum > peakLuminance) peakLuminance = lum;
+        count++;
+      }
+    }
+  } else {
+    count = data.length / 4;
+    for (let i = 0; i < data.length; i += 4) {
+      const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      totalLuminance += lum;
+      if (lum > peakLuminance) peakLuminance = lum;
+    }
   }
 
   const avgLuminance = Math.round((totalLuminance / (count || 1) / 255) * 100);
+  const peakPct = Math.round((peakLuminance / 255) * 100);
 
-  if (avgLuminance < 32) {
+  if (avgLuminance < 14 || (avgLuminance < 18 && peakPct < 30)) {
     return {
       status: "too_dark",
       luminance: avgLuminance,
