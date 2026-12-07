@@ -71,20 +71,20 @@ function LecturerProfilePage() {
           </Button>
         }
       />
-      <Card>
-        <CardContent className="p-6">
-          <dl className="grid gap-4 sm:grid-cols-2">
-            {rows.map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="text-sm font-medium text-foreground">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </CardContent>
-      </Card>
+      <div className="grid gap-3 lg:grid-cols-2">
+        <Card>
+          <CardContent className="p-4">
+            <dl className="grid grid-cols-2 gap-2.5">
+              {rows.map(([label, value]) => (
+                <div key={label} className="min-w-0 space-y-0.5">
+                  <dt className="text-[11px] text-muted-foreground">{label}</dt>
+                  <dd className="truncate text-xs font-semibold text-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
 
-      <div className="mt-4">
         <AppUpdateCard />
       </div>
 

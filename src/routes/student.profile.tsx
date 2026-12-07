@@ -118,31 +118,29 @@ function StudentProfilePage() {
         }
       />
 
-      <div className="space-y-4">
+      <div className="grid gap-3 lg:grid-cols-2">
         {/* Academic & Personal Card */}
         <Card className="rounded-2xl border-border/60 shadow-sm">
-          <CardHeader className="pb-3">
+          <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
               <User className="h-4 w-4 text-primary" />
-              Academic & Personal Information
+              Academic &amp; Personal
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <dl className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <CardContent className="space-y-3">
+            <dl className="grid grid-cols-2 gap-2.5">
               {academicRows.map(([label, value]) => (
-                <div key={label} className="space-y-0.5">
-                  <dt className="text-xs text-muted-foreground">{label}</dt>
-                  <dd className="text-sm font-semibold text-foreground">{value}</dd>
+                <div key={label} className="min-w-0 space-y-0.5">
+                  <dt className="text-[11px] text-muted-foreground">{label}</dt>
+                  <dd className="truncate text-xs font-semibold text-foreground">{value}</dd>
                 </div>
               ))}
             </dl>
 
-            <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-2 border-t border-border/60 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-muted-foreground">
-                  Biometric Face ID:
-                </span>
-                <StatusBadge tone={user.faceEnrolled ? "success" : "warning"} className="text-xs">
+                <span className="text-[11px] font-medium text-muted-foreground">Face ID:</span>
+                <StatusBadge tone={user.faceEnrolled ? "success" : "warning"} className="text-[11px]">
                   {user.faceEnrolled ? "Enrolled" : "Not enrolled"}
                 </StatusBadge>
               </div>
@@ -150,10 +148,10 @@ function StudentProfilePage() {
                 variant="outline"
                 size="sm"
                 onClick={() => setEnrolling(true)}
-                className="rounded-xl text-xs"
+                className="h-8 rounded-lg px-2.5 text-xs"
               >
                 <ScanFace className="mr-1.5 h-3.5 w-3.5" />
-                {user.faceEnrolled ? "Re-enroll face" : "Enroll face"}
+                {user.faceEnrolled ? "Re-enroll" : "Enroll"}
               </Button>
             </div>
           </CardContent>
@@ -161,18 +159,18 @@ function StudentProfilePage() {
 
         {/* Parent / Guardian Information Card */}
         <Card className="rounded-2xl border-border/60 shadow-sm">
-          <CardHeader className="pb-3">
+          <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
               <HeartHandshake className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              Parent & Guardian Details
+              Parent &amp; Guardian
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <dl className="grid gap-3.5 sm:grid-cols-2">
+            <dl className="grid grid-cols-2 gap-2.5">
               {guardianRows.map(([label, value]) => (
-                <div key={label} className="space-y-0.5">
-                  <dt className="text-xs text-muted-foreground">{label}</dt>
-                  <dd className="text-sm font-semibold text-foreground">{value}</dd>
+                <div key={label} className="min-w-0 space-y-0.5">
+                  <dt className="text-[11px] text-muted-foreground">{label}</dt>
+                  <dd className="truncate text-xs font-semibold text-foreground">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -181,27 +179,26 @@ function StudentProfilePage() {
 
         {/* Notification Preferences Card */}
         <Card className="rounded-2xl border-border/60 shadow-sm">
-          <CardHeader className="pb-3">
+          <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold text-foreground flex items-center gap-2">
               <Bell className="h-4 w-4 text-primary" />
-              Notification & Attendance Alert System
+              Notifications
             </CardTitle>
           </CardHeader>
-          <CardContent className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-foreground">{channelLabel}</p>
-              <p className="text-xs text-muted-foreground">
-                Automated attendance reports and missed lecture alerts are delivered via this
-                channel.
+          <CardContent className="flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="truncate text-xs font-semibold text-foreground">{channelLabel}</p>
+              <p className="text-[11px] text-muted-foreground">
+                Attendance reports &amp; missed lecture alerts.
               </p>
             </div>
-            <StatusBadge tone="info" className="self-start sm:self-auto px-3 py-1 text-xs">
+            <StatusBadge tone="info" className="shrink-0 px-2.5 py-1 text-[11px]">
               {user.notificationChannel === "email" ? (
-                <Mail className="mr-1.5 h-3.5 w-3.5" />
+                <Mail className="mr-1 h-3 w-3" />
               ) : user.notificationChannel === "push" ? (
-                <Smartphone className="mr-1.5 h-3.5 w-3.5" />
+                <Smartphone className="mr-1 h-3 w-3" />
               ) : (
-                <ShieldCheck className="mr-1.5 h-3.5 w-3.5" />
+                <ShieldCheck className="mr-1 h-3 w-3" />
               )}
               {channelLabel}
             </StatusBadge>
