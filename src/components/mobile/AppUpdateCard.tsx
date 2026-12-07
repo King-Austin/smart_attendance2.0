@@ -75,39 +75,56 @@ export function AppUpdateCard() {
 
   return (
     <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Smartphone className="h-4 w-4 text-primary" aria-hidden />
-          App Updates &amp; Version
-        </CardTitle>
+      <CardHeader className="pb-2">
+        <div className="flex items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2 text-sm font-semibold">
+            <Smartphone className="h-4 w-4 text-primary" aria-hidden />
+            App Updates &amp; Version
+          </CardTitle>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={checking || applying}
+            onClick={() => void handleCheckUpdates()}
+            className="h-8 rounded-lg px-2.5 text-xs font-medium"
+          >
+            {checking ? (
+              <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden />
+            ) : (
+              <RefreshCw className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            )}
+            {checking ? "Checking..." : "Check"}
+          </Button>
+        </div>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="grid gap-3 rounded-xl border border-border/70 bg-muted/30 p-3.5 sm:grid-cols-2">
-          <div>
-            <div className="text-xs text-muted-foreground">Installed App</div>
-            <div className="mt-0.5 text-sm font-medium text-foreground">
+      <CardContent className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-lg border border-border/70 bg-muted/30 px-3 py-2">
+            <div className="text-[11px] text-muted-foreground">Installed App</div>
+            <div className="mt-0.5 truncate text-xs font-semibold text-foreground">
               {installed
                 ? installed.isNative
-                  ? `Android v${installed.nativeVersion} (Build ${installed.nativeVersionCode})`
+                  ? `v${installed.nativeVersion} (Build ${installed.nativeVersionCode})`
                   : "Web Client"
-                : "Checking..."}
+                : "..."}
             </div>
           </div>
-          <div>
-            <div className="text-xs text-muted-foreground">Active Bundle</div>
-            <div className="mt-0.5 font-mono text-sm font-medium text-foreground">
+          <div className="rounded-lg border border-border/70 bg-muted/30 px-3 py-2">
+            <div className="text-[11px] text-muted-foreground">Active Bundle</div>
+            <div className="mt-0.5 font-mono text-xs font-semibold text-foreground">
               {installed ? `v${installed.bundleVersion}` : "—"}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-4 rounded-xl border border-border/60 px-3.5 py-3">
-          <div className="space-y-0.5">
-            <Label htmlFor="auto-update-switch" className="text-sm font-medium text-foreground">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-border/60 px-3 py-2">
+          <div className="min-w-0">
+            <Label htmlFor="auto-update-switch" className="text-xs font-medium text-foreground">
               Auto-update on launch
             </Label>
-            <p className="text-xs text-muted-foreground">
-              Silently download new app updates in the background when opened.
+            <p className="truncate text-[11px] text-muted-foreground">
+              Download updates in background
             </p>
           </div>
           <Switch
@@ -118,20 +135,22 @@ export function AppUpdateCard() {
         </div>
 
         {status?.state === "up_to_date" && (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden />
-            <span>You are running the latest version (v{status.manifest.bundleVersion}).</span>
+          <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span>Up to date (v{status.manifest.bundleVersion}).</span>
           </div>
         )}
 
         {status?.state === "ota_available" && (
-          <div className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
-              <div className="text-sm font-semibold text-foreground">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground">
                 Update v{status.manifest.bundleVersion} available
               </div>
               {status.manifest.releaseNotes && (
-                <p className="text-xs text-muted-foreground">{status.manifest.releaseNotes}</p>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  {status.manifest.releaseNotes}
+                </p>
               )}
             </div>
             <Button
@@ -139,60 +158,43 @@ export function AppUpdateCard() {
               size="sm"
               disabled={applying}
               onClick={() => void handleApplyOta()}
-              className="shrink-0 rounded-xl font-semibold"
+              className="h-8 shrink-0 rounded-lg px-2.5 text-xs font-semibold"
             >
               {applying ? (
-                <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" aria-hidden />
+                <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden />
               ) : (
-                <RotateCcw className="mr-2 h-3.5 w-3.5" aria-hidden />
+                <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden />
               )}
-              {applying ? "Installing..." : "Install & Restart"}
+              {applying ? "Installing..." : "Install"}
             </Button>
           </div>
         )}
 
         {status?.state === "apk_available" && (
-          <div className="flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
-              <div className="text-sm font-semibold text-foreground">
-                New Android APK v{status.manifest.nativeVersion} available
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground">
+                APK v{status.manifest.nativeVersion} available
               </div>
-              <p className="text-xs text-muted-foreground">
-                {status.manifest.releaseNotes ??
-                  "A native update is required. Download and install the latest APK."}
+              <p className="truncate text-[11px] text-muted-foreground">
+                {status.manifest.releaseNotes ?? "Download latest APK."}
               </p>
             </div>
             <Button
               type="button"
               size="sm"
               onClick={() => openApkDownload(status.manifest.apkUrl)}
-              className="shrink-0 rounded-xl font-semibold"
+              className="h-8 shrink-0 rounded-lg px-2.5 text-xs font-semibold"
             >
-              <Download className="mr-2 h-3.5 w-3.5" aria-hidden />
-              Download APK
+              <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+              Download
             </Button>
           </div>
         )}
 
-        {status?.state === "error" && <p className="text-xs text-destructive">{status.message}</p>}
-
-        <div className="flex justify-end">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={checking || applying}
-            onClick={() => void handleCheckUpdates()}
-            className="rounded-xl font-medium"
-          >
-            {checking ? (
-              <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" aria-hidden />
-            ) : (
-              <RefreshCw className="mr-2 h-3.5 w-3.5" aria-hidden />
-            )}
-            {checking ? "Checking..." : "Check for Updates"}
-          </Button>
-        </div>
+        {status?.state === "error" && (
+          <p className="text-xs text-destructive">{status.message}</p>
+        )}
       </CardContent>
     </Card>
   );
