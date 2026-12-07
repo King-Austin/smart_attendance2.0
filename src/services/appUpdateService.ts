@@ -12,7 +12,7 @@ export const UPDATE_MANIFEST_URL = `${APP_RELEASES_BASE_URL}/version.json`;
 export const DEFAULT_APK_URL = `${APP_RELEASES_BASE_URL}/smart-attendance.apk`;
 
 const AUTO_UPDATE_PREF_KEY = "smart_attendance_auto_update_enabled";
-const BUILTIN_BUNDLE_VERSION = "2.0.6";
+const BUILTIN_BUNDLE_VERSION = "2.0.7";
 
 export interface UpdateManifest {
   bundleVersion: string;

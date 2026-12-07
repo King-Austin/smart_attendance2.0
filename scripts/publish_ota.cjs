@@ -103,18 +103,28 @@ async function main() {
   });
 
   const clientDir = path.resolve(__dirname, "../dist/client");
+  const stagingDir = path.resolve(__dirname, "../dist/ota_staging");
   const zipPath = path.resolve(__dirname, "../dist/bundle.zip");
+  if (fs.existsSync(stagingDir)) fs.rmSync(stagingDir, { recursive: true, force: true });
   if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 
-  console.log("Creating bundle.zip from dist/client...");
+  fs.cpSync(clientDir, stagingDir, { recursive: true });
+  // Exclude heavy static assets already bundled in the APK so OTA downloads stay small (~1-2 MB)
+  for (const rel of ["mediapipe", "smart-attendance-overview.png", "app-courses-preview.jpg"]) {
+    const target = path.join(stagingDir, rel);
+    if (fs.existsSync(target)) fs.rmSync(target, { recursive: true, force: true });
+  }
+
+  console.log("Creating lightweight bundle.zip from dist/ota_staging...");
   if (process.platform === "win32") {
     execSync(
-      `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${clientDir}', '${zipPath}', [System.IO.Compression.CompressionLevel]::Optimal, $false)"`,
+      `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${stagingDir}', '${zipPath}', [System.IO.Compression.CompressionLevel]::Optimal, $false)"`,
       { stdio: "inherit" },
     );
   } else {
-    execSync(`cd "${clientDir}" && zip -rq "${zipPath}" .`, { stdio: "inherit" });
+    execSync(`cd "${stagingDir}" && zip -rq "${zipPath}" .`, { stdio: "inherit" });
   }
+  fs.rmSync(stagingDir, { recursive: true, force: true });
 
   const zipBuffer = fs.readFileSync(zipPath);
   const sizeMB = (zipBuffer.length / (1024 * 1024)).toFixed(2);
