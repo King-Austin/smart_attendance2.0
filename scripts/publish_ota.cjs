@@ -117,10 +117,7 @@ async function main() {
 
   console.log("Creating lightweight bundle.zip from dist/ota_staging...");
   if (process.platform === "win32") {
-    execSync(
-      `powershell -NoProfile -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${stagingDir}', '${zipPath}', [System.IO.Compression.CompressionLevel]::Optimal, $false)"`,
-      { stdio: "inherit" },
-    );
+    execSync(`tar -a -cf "${zipPath}" -C "${stagingDir}" .`, { stdio: "inherit" });
   } else {
     execSync(`cd "${stagingDir}" && zip -rq "${zipPath}" .`, { stdio: "inherit" });
   }
