@@ -95,6 +95,21 @@ function mapProfile(row: ProfileRow): UserProfile {
   } as LecturerProfile;
 }
 
+/** Reject instead of hanging forever when Supabase is unreachable or paused. */
+async function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), ms);
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 function requireClient(): NonNullable<ReturnType<typeof getSupabase>> {
   const supabase = getSupabase();
   if (!supabase) {
@@ -237,27 +252,60 @@ export const authService = {
     password: string,
   ): Promise<LecturerProfile> {
     const supabase = requireClient();
-    const { error } = await supabase.auth.signUp({
-      email: data.email ?? "",
-      password,
-      options: { data: { full_name: data.name, role: "lecturer", staff_id: data.staffId } },
-    });
+    const { data: authData, error } = await withTimeout(
+      supabase.auth.signUp({
+        email: data.email ?? "",
+        password,
+        options: { data: { full_name: data.name, role: "lecturer", staff_id: data.staffId } },
+      }),
+      20000,
+      "Registration timed out. The server may be unavailable or paused. Check your connection, then try signing in before registering again, in case the account was created.",
+    );
     if (error) throw new Error(error.message);
+    if (authData.user && authData.user.identities?.length === 0) {
+      throw new Error("Email address is already registered. Please sign in instead.");
+    }
+    if (!authData.session) {
+      throw new Error(
+        "Account created. Confirm your email address from the message we sent, then sign in.",
+      );
+    }
     // Profile is created by the trigger; client waits for it to appear, then
     // fills in the lecturer-specific fields (role comes from the trigger).
-    const profile = await waitForProfile(supabase);
+    const profile = await withTimeout(
+      waitForProfile(supabase),
+      15000,
+      "Your account was created but your profile could not be loaded. Try signing in.",
+    );
     const uid = (profile as ProfileRow).id;
-    await supabase
-      .from("profiles")
-      .update({
-        name: data.name ?? (profile as ProfileRow).name,
-        staff_id: data.staffId ?? (profile as ProfileRow).staff_id,
-        faculty: data.faculty ?? (profile as ProfileRow).faculty,
-        department: data.department ?? (profile as ProfileRow).department,
-      })
-      .eq("id", uid);
+    const { error: updateError } = await withTimeout(
+      Promise.resolve(
+        supabase
+          .from("profiles")
+          .update({
+            name: data.name ?? (profile as ProfileRow).name,
+            staff_id: data.staffId ?? (profile as ProfileRow).staff_id,
+            faculty: data.faculty ?? (profile as ProfileRow).faculty,
+            department: data.department ?? (profile as ProfileRow).department,
+          })
+          .eq("id", uid),
+      ),
+      15000,
+      "Your account was created but your lecturer details could not be saved. Try signing in and update your profile.",
+    );
+    if (updateError) {
+      throw new Error(
+        `Your lecturer details could not be saved (${updateError.message}). If your staff ID is already registered, sign in instead.`,
+      );
+    }
 
-    const mappedLecturer = mapProfile(await waitForProfile(supabase)) as LecturerProfile;
+    const mappedLecturer = mapProfile(
+      await withTimeout(
+        waitForProfile(supabase),
+        15000,
+        "Your account was created but your profile could not be loaded. Try signing in.",
+      ),
+    ) as LecturerProfile;
 
     // Send customized lecturer pending notification & alert admin
     if (data.email) {
