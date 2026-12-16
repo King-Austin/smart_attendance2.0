@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { reportOperationalError } from "@/lib/operationalError";
 
 export const APP_RELEASES_BASE_URL =
-  "https://jtezcxkjjrrzqakrfukf.supabase.co/storage/v1/object/public/app-releases";
+  "https://smart-attendance-unizik.vercel.app/api/releases";
 
 export const UPDATE_MANIFEST_URL = `${APP_RELEASES_BASE_URL}/version.json`;
 export const DEFAULT_APK_URL = `${APP_RELEASES_BASE_URL}/smart-attendance.apk`;

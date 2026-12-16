@@ -29,6 +29,7 @@ import { Route as ApiEmailGuardianRouteImport } from './routes/api/email/guardia
 import { Route as ApiEmailWelcomeRouteImport } from './routes/api/email/welcome'
 import { Route as ApiFaceCheckDuplicateRouteImport } from './routes/api/face/check-duplicate'
 import { Route as ApiPushRegisterRouteImport } from './routes/api/push/register'
+import { Route as ApiReleasesFileRouteImport } from './routes/api/releases/$file'
 import { Route as LecturerLedgerSessionIdRouteImport } from './routes/lecturer.ledger.$sessionId'
 import { Route as LecturerSessionSessionIdRouteImport } from './routes/lecturer.session.$sessionId'
 import { Route as StudentAttendanceSessionIdRouteImport } from './routes/student.attendance.$sessionId'
@@ -134,6 +135,11 @@ const ApiPushRegisterRoute = ApiPushRegisterRouteImport.update({
   path: '/api/push/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReleasesFileRoute = ApiReleasesFileRouteImport.update({
+  id: '/api/releases/$file',
+  path: '/api/releases/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LecturerLedgerSessionIdRoute = LecturerLedgerSessionIdRouteImport.update({
   id: '/lecturer/ledger/$sessionId',
   path: '/lecturer/ledger/$sessionId',
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/api/face/check-duplicate': typeof ApiFaceCheckDuplicateRoute
   '/api/push/register': typeof ApiPushRegisterRoute
+  '/api/releases/$file': typeof ApiReleasesFileRoute
   '/lecturer/ledger/$sessionId': typeof LecturerLedgerSessionIdRoute
   '/lecturer/session/$sessionId': typeof LecturerSessionSessionIdRoute
   '/student/attendance/$sessionId': typeof StudentAttendanceSessionIdRoute
@@ -204,6 +211,7 @@ export interface FileRoutesByTo {
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/api/face/check-duplicate': typeof ApiFaceCheckDuplicateRoute
   '/api/push/register': typeof ApiPushRegisterRoute
+  '/api/releases/$file': typeof ApiReleasesFileRoute
   '/lecturer/ledger/$sessionId': typeof LecturerLedgerSessionIdRoute
   '/lecturer/session/$sessionId': typeof LecturerSessionSessionIdRoute
   '/student/attendance/$sessionId': typeof StudentAttendanceSessionIdRoute
@@ -231,6 +239,7 @@ export interface FileRoutesById {
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/api/face/check-duplicate': typeof ApiFaceCheckDuplicateRoute
   '/api/push/register': typeof ApiPushRegisterRoute
+  '/api/releases/$file': typeof ApiReleasesFileRoute
   '/lecturer/ledger/$sessionId': typeof LecturerLedgerSessionIdRoute
   '/lecturer/session/$sessionId': typeof LecturerSessionSessionIdRoute
   '/student/attendance/$sessionId': typeof StudentAttendanceSessionIdRoute
@@ -259,6 +268,7 @@ export interface FileRouteTypes {
     | '/api/email/welcome'
     | '/api/face/check-duplicate'
     | '/api/push/register'
+    | '/api/releases/$file'
     | '/lecturer/ledger/$sessionId'
     | '/lecturer/session/$sessionId'
     | '/student/attendance/$sessionId'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/email/welcome'
     | '/api/face/check-duplicate'
     | '/api/push/register'
+    | '/api/releases/$file'
     | '/lecturer/ledger/$sessionId'
     | '/lecturer/session/$sessionId'
     | '/student/attendance/$sessionId'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/api/email/welcome'
     | '/api/face/check-duplicate'
     | '/api/push/register'
+    | '/api/releases/$file'
     | '/lecturer/ledger/$sessionId'
     | '/lecturer/session/$sessionId'
     | '/student/attendance/$sessionId'
@@ -338,6 +350,7 @@ export interface RootRouteChildren {
   ApiEmailWelcomeRoute: typeof ApiEmailWelcomeRoute
   ApiFaceCheckDuplicateRoute: typeof ApiFaceCheckDuplicateRoute
   ApiPushRegisterRoute: typeof ApiPushRegisterRoute
+  ApiReleasesFileRoute: typeof ApiReleasesFileRoute
   LecturerLedgerSessionIdRoute: typeof LecturerLedgerSessionIdRoute
   LecturerSessionSessionIdRoute: typeof LecturerSessionSessionIdRoute
   StudentAttendanceSessionIdRoute: typeof StudentAttendanceSessionIdRoute
@@ -486,6 +499,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPushRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/releases/$file': {
+      id: '/api/releases/$file'
+      path: '/api/releases/$file'
+      fullPath: '/api/releases/$file'
+      preLoaderRoute: typeof ApiReleasesFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lecturer/ledger/$sessionId': {
       id: '/lecturer/ledger/$sessionId'
       path: '/lecturer/ledger/$sessionId'
@@ -538,6 +558,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiEmailWelcomeRoute: ApiEmailWelcomeRoute,
   ApiFaceCheckDuplicateRoute: ApiFaceCheckDuplicateRoute,
   ApiPushRegisterRoute: ApiPushRegisterRoute,
+  ApiReleasesFileRoute: ApiReleasesFileRoute,
   LecturerLedgerSessionIdRoute: LecturerLedgerSessionIdRoute,
   LecturerSessionSessionIdRoute: LecturerSessionSessionIdRoute,
   StudentAttendanceSessionIdRoute: StudentAttendanceSessionIdRoute,

@@ -21,6 +21,7 @@ export function AppUpdateCard() {
   const [autoUpdate, setAutoUpdate] = useState(true);
   const [checking, setChecking] = useState(false);
   const [applying, setApplying] = useState(false);
+  const [otaFailed, setOtaFailed] = useState(false);
   const [status, setStatus] = useState<UpdateStatus | null>(null);
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export function AppUpdateCard() {
 
   const handleCheckUpdates = async () => {
     setChecking(true);
+    setOtaFailed(false);
     const outcome = await checkForAppUpdates();
     setStatus(outcome);
     setChecking(false);
@@ -61,12 +63,14 @@ export function AppUpdateCard() {
   const handleApplyOta = async () => {
     if (status?.state !== "ota_available") return;
     setApplying(true);
+    setOtaFailed(false);
     try {
       await downloadAndApplyOtaUpdate(status.manifest, { applyImmediately: true });
       toast.success("Update installed");
     } catch (err) {
+      setOtaFailed(true);
       toast.error("Could not install update", {
-        description: err instanceof Error ? err.message : "Please try again.",
+        description: err instanceof Error ? err.message : "Tap Download APK to update directly.",
       });
     } finally {
       setApplying(false);
@@ -153,20 +157,34 @@ export function AppUpdateCard() {
                 </p>
               )}
             </div>
-            <Button
-              type="button"
-              size="sm"
-              disabled={applying}
-              onClick={() => void handleApplyOta()}
-              className="h-8 shrink-0 rounded-lg px-2.5 text-xs font-semibold"
-            >
-              {applying ? (
-                <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden />
-              ) : (
-                <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            <div className="flex shrink-0 items-center gap-1.5">
+              {otaFailed && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => openApkDownload(status.manifest.apkUrl)}
+                  className="h-8 rounded-lg px-2.5 text-xs font-semibold"
+                >
+                  <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                  APK
+                </Button>
               )}
-              {applying ? "Installing..." : "Install"}
-            </Button>
+              <Button
+                type="button"
+                size="sm"
+                disabled={applying}
+                onClick={() => void handleApplyOta()}
+                className="h-8 rounded-lg px-2.5 text-xs font-semibold"
+              >
+                {applying ? (
+                  <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" aria-hidden />
+                ) : (
+                  <RotateCcw className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                )}
+                {applying ? "Installing..." : "Install"}
+              </Button>
+            </div>
           </div>
         )}
 
