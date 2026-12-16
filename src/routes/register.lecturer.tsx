@@ -108,22 +108,39 @@ function LecturerRegistration() {
     setError(null);
     if (!form.name || !form.staffId || !form.email)
       return setError("Complete all required fields.");
+    if (!form.faculty || !form.department)
+      return setError(
+        "Faculty and department could not be loaded. Check your connection and reload the page.",
+      );
+    if (scan.emailTaken)
+      return setError("Email address is already registered. Please sign in instead.");
+    if (scan.staffIdTaken)
+      return setError("Staff ID is already registered. Please check or sign in.");
     if (form.password.length < 6) return setError("Password must be at least 6 characters.");
     if (form.password !== form.confirm) return setError("Passwords do not match.");
     setLoading(true);
-    const user = await authService.registerLecturer(
-      {
-        name: form.name,
-        staffId: form.staffId,
-        email: form.email,
-        faculty: form.faculty,
-        department: form.department,
-      },
-      form.password,
-    );
-    signIn(user);
-    setLoading(false);
-    setDone(true);
+    try {
+      const user = await authService.registerLecturer(
+        {
+          name: form.name,
+          staffId: form.staffId,
+          email: form.email,
+          faculty: form.faculty,
+          department: form.department,
+        },
+        form.password,
+      );
+      signIn(user);
+      setDone(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Registration failed. Check your connection and try again.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (done) {
@@ -270,10 +287,28 @@ function LecturerRegistration() {
                 </Select>
               </div>
 
+              {scan.emailTaken && (
+                <ErrorState
+                  title="Please review"
+                  description="Email address is already registered. Please sign in instead."
+                />
+              )}
+              {scan.staffIdTaken && (
+                <ErrorState
+                  title="Please review"
+                  description="Staff ID is already registered. Please check or sign in."
+                />
+              )}
               {error && <ErrorState title="Please review" description={error} />}
 
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={loading || scan.checking || scan.hasDuplicates}
+              >
+                {(loading || scan.checking) && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
                 Create account
               </Button>
             </form>
