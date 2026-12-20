@@ -317,7 +317,7 @@ export function AppShell({ children, role, title }: AppShellProps) {
 
           {/* Compact FinTech Frosted Bottom Bar with Center Hero (+) Button */}
           <nav
-            className="fixed bottom-0 left-0 right-0 z-40 rounded-t-[30px] rounded-b-none border-t border-x border-border/80 bg-slate-100/95 dark:bg-zinc-900/95 px-2 pt-1 pb-[max(0.55rem,env(safe-area-inset-bottom))] shadow-[0_-10px_35px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_35px_rgba(0,0,0,0.5)] backdrop-blur-2xl md:hidden"
+            className="fixed bottom-0 left-0 right-0 z-40 rounded-t-[30px] rounded-b-none border-t border-x border-border/80 bg-slate-100/95 dark:bg-zinc-900/95 px-2 pt-0.5 pb-[max(0.2rem,env(safe-area-inset-bottom))] shadow-[0_-10px_35px_rgba(0,0,0,0.08)] dark:shadow-[0_-10px_35px_rgba(0,0,0,0.5)] backdrop-blur-2xl md:hidden"
             aria-label="Mobile navigation"
           >
             <div className="mx-auto flex max-w-sm items-center justify-between">

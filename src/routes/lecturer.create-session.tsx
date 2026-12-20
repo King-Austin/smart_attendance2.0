@@ -523,10 +523,10 @@ function CreateSession() {
                   </div>
 
                   {error && (
-                    <div className="rounded-2xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive font-medium flex items-center justify-between gap-2 w-full min-w-0">
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <ShieldAlert className="h-4 w-4 shrink-0" />
-                        <span className="truncate">{error}</span>
+                    <div className="rounded-2xl bg-destructive/10 border border-destructive/20 p-3 text-xs text-destructive font-medium flex items-start justify-between gap-2.5 w-full min-w-0">
+                      <div className="flex items-start gap-2 min-w-0 flex-1">
+                        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span className="leading-snug break-words">{error}</span>
                       </div>
                       <Button
                         type="button"
