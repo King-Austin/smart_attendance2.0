@@ -141,7 +141,7 @@ export function AppUpdateCard() {
         {status?.state === "up_to_date" && (
           <div className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span>Up to date (v{status.manifest.bundleVersion}).</span>
+            <span>Up to date (v{status.installed.bundleVersion}).</span>
           </div>
         )}
 
