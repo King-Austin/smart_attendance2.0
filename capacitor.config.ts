@@ -6,6 +6,7 @@ const config: CapacitorConfig = {
   webDir: "dist/client",
   server: {
     androidScheme: "https",
+    url: "https://smart-attendance-unizik.vercel.app",
   },
   plugins: {
     SplashScreen: {
