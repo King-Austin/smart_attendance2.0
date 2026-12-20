@@ -3,9 +3,16 @@ import { createFileRoute } from "@tanstack/react-router";
 const SUPABASE_RELEASES_BASE =
   "https://jtezcxkjjrrzqakrfukf.supabase.co/storage/v1/object/public/app-releases";
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 export const Route = createFileRoute("/api/releases/$file")({
   server: {
     handlers: {
+      OPTIONS: async () => new Response(null, { status: 204, headers: CORS_HEADERS }),
       GET: async ({ params }) => {
         const file = params.file;
 
@@ -32,6 +39,7 @@ export const Route = createFileRoute("/api/releases/$file")({
           return new Response(JSON.stringify(proxied), {
             status: 200,
             headers: {
+              ...CORS_HEADERS,
               "Content-Type": "application/json",
               "Cache-Control": "no-store",
             },
@@ -46,6 +54,7 @@ export const Route = createFileRoute("/api/releases/$file")({
             return new Response("Bundle unavailable", { status: upstream.status || 502 });
           }
           const headers = new Headers({
+            ...CORS_HEADERS,
             "Content-Type": "application/zip",
             "Content-Disposition": 'attachment; filename="bundle.zip"',
             "Cache-Control": "no-store",
